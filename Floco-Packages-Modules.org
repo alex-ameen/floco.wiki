@@ -22,7 +22,7 @@
 
   /floco/modules/packages/interface.nix
 
-* Package Options
+* Package Options ( Builders )
 - =flocoPackages.packages.<name>.<name>.buildDependsOnLint= :: Causes
   the =built= lifecycle stage to be blocked by successful =lint=
   checking ( required =lint= to be non-null ).
@@ -323,6 +323,8 @@
   /Declared by:/
 
   /floco/modules/package/interface.nix
+
+* Package Definition Options ( Translations )
 
 - =flocoPackages.pdefs= :: List of =pdef= metadata records for all known
   pacakges and modules. These records are used to generate build recipes
