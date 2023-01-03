@@ -9,9 +9,7 @@
 
   /Type:/ submodule
 
-  /Declared by:/
-
-  <floco>/modules/packages/interface.nix
+  /Declared by:/ <floco>/modules/packages/interface.nix
 
 * Package Options ( Builders )
 
