@@ -13,6 +13,8 @@
 
   /floco/modules/packages/interface.nix
 
+* Package Options ( Builders )
+
 - =flocoPackages.packages= :: Collection of built/prepared packages and
   modules.
 
@@ -22,7 +24,6 @@
 
   /floco/modules/packages/interface.nix
 
-* Package Options ( Builders )
 - =flocoPackages.packages.<name>.<name>.buildDependsOnLint= :: Causes
   the =built= lifecycle stage to be blocked by successful =lint=
   checking ( required =lint= to be non-null ).
