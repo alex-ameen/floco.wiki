@@ -1,1 +1,6 @@
 Welcome to the floco wiki!
+
+- Modules Documentation
+  + [[https://github.com/aakropotkin/floco/wiki/Floco-Packages-Modules][flocoPackages]]
+- Scripts Documentation
+  + [[https://github.com/aakropotkin/floco/wiki/install-module.sh-manpage][install-module.sh]]
