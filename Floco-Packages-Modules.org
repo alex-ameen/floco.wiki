@@ -18,9 +18,7 @@
 
   /Type:/ attribute set of attribute set of (submodule)
 
-  /Declared by:/
-
-  <floco>/modules/packages/interface.nix
+  /Declared by:/ <floco>/modules/packages/interface.nix
 
 - =flocoPackages.packages.<ident>.<version>.buildDependsOnLint= :: Causes
   the =built= lifecycle stage to be blocked by successful =lint=
@@ -42,9 +40,7 @@
 
   /Default:/ =false=
 
-  /Declared by:/
-
-  <floco>/modules/package/interface.nix
+  /Declared by:/ <floco>/modules/package/interface.nix
 
 - =flocoPackages.packages.<ident>.<version>.built= :: "Built" form of a
   package/module which is ready for distribution as a tarball ( =build=
