@@ -1005,7 +1005,7 @@
   found in =package.json:.version=.
 
   /Type:/ string matching the pattern
-  (0|[1-9][[:digit:]]*)(\.(0|[1-9][[:digit:]]*)(\.(0|[1-9][[:digit:]]*))?)?(-((0|[1-9][[:digit:]]*)|[0-9]*[[:alpha:]-][[:alnum:]-]*)(\.((0|[1-9][[:digit:]]*)|[0-9]*[[:alpha:]-][[:alnum:]-]*))*)?(\+[[:alnum:]-]+(\.[[:alnum:]]+)*)?
+  ~(0|[1-9][[:digit:]]*)(\.(0|[1-9][[:digit:]]*)(\.(0|[1-9][[:digit:]]*))?)?(-((0|[1-9][[:digit:]]*)|[0-9]*[[:alpha:]-][[:alnum:]-]*)(\.((0|[1-9][[:digit:]]*)|[0-9]*[[:alpha:]-][[:alnum:]-]*))*)?(\+[[:alnum:]-]+(\.[[:alnum:]]+)*)?~
 
   /Example:/ ="4.2.0"=
 
