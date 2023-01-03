@@ -358,6 +358,56 @@
 
   /floco/modules/packages/interface.nix
 
+- =flocoPackages.pdefs.<name>.<name>.ident= :: Package identifier/name
+  as found in =package.json:.name=.
+
+  /Type:/ string matching the pattern (@[^@/]+/)?[^@/]+
+
+  /Example:/ ="@floco/foo"=
+
+  /Declared by:/
+
+  /floco/modules/pdef/interface.nix
+
+- =flocoPackages.pdefs.<name>.<name>.key= :: Unique key used to refer to
+  this package in =tree= submodules and other =floco= configs, metadata,
+  and structures.
+
+  /Type:/ string
+
+  /Example:/ ="@floco/foo/4.2.0"=
+
+  /Declared by:/
+
+  /floco/modules/pdef/interface.nix
+
+- =flocoPackages.pdefs.<name>.<name>.ltype= :: Package "lifecycle
+  type"/"pacote source type". This option effects which lifecycle events
+  may run when preparing a package/module for consumption or
+  installation.
+
+  For example, the =file= ( distributed tarball ) lifecycle does not run
+  any =scripts.[pre|post]build= phases or result in any
+  =devDependencies= being added to the build plan - since these packages
+  will have been "built" before distribution. However,
+  =scripts.[pre|post]install= scripts ( generally =node-gyp=
+  compilation ) does run for the =file= lifecycle.
+
+  This option is effectively a shorthand for setting =lifecycle=
+  defaults, but may also used by some fetchers and scrapers.
+
+  See Also: lifecycle, fetchInfo
+
+  /Type:/ one of "file", "link", "dir", "git"
+
+  /Default:/ ="file"=
+
+  /Declared by:/
+
+  /floco/modules/pdef/interface.nix
+
+** =binInfo=
+
 - =flocoPackages.pdefs.<name>.<name>.binInfo= :: Indicates files or
   directories which should be prepared for use as executable scripts.
 
@@ -400,6 +450,8 @@
   /Declared by:/
 
   /floco/modules/pdef/binInfo/interface.nix
+
+** =depInfo=
 
 - =flocoPackages.pdefs.<name>.<name>.depInfo= :: Information regarding
   dependency modules/packages. This record is analogous to the various
@@ -505,6 +557,8 @@
 
   /floco/modules/pdef/depInfo/single.interface.nix
 
+** =fetchInfo=
+
 - =flocoPackages.pdefs.<name>.<name>.fetchInfo= :: Arguments passed to
   fetcher. By default any `builtins.fetchTree' or `builtins.path' argset
   is supported, and the correct fetcher can be inferred from these
@@ -517,6 +571,8 @@
   /Declared by:/
 
   /floco/modules/pdef/interface.nix
+
+** =fsInfo=
 
 - =flocoPackages.pdefs.<name>.<name>.fsInfo= :: Indicates information
   about a package that must be scraped from its source tree, rather than
@@ -606,28 +662,7 @@
 
   /floco/modules/pdef/fsInfo/interface.nix
 
-- =flocoPackages.pdefs.<name>.<name>.ident= :: Package identifier/name
-  as found in =package.json:.name=.
-
-  /Type:/ string matching the pattern (@[^@/]+/)?[^@/]+
-
-  /Example:/ ="@floco/foo"=
-
-  /Declared by:/
-
-  /floco/modules/pdef/interface.nix
-
-- =flocoPackages.pdefs.<name>.<name>.key= :: Unique key used to refer to
-  this package in =tree= submodules and other =floco= configs, metadata,
-  and structures.
-
-  /Type:/ string
-
-  /Example:/ ="@floco/foo/4.2.0"=
-
-  /Declared by:/
-
-  /floco/modules/pdef/interface.nix
+** =lifecycle=
 
 - =flocoPackages.pdefs.<name>.<name>.lifecycle= :: Enables/disables
   phases executed when preparing a package/module for consumption or
@@ -683,31 +718,6 @@
 
   /floco/modules/pdef/lifecycle/interface.nix
 
-- =flocoPackages.pdefs.<name>.<name>.ltype= :: Package "lifecycle
-  type"/"pacote source type". This option effects which lifecycle events
-  may run when preparing a package/module for consumption or
-  installation.
-
-  For example, the =file= ( distributed tarball ) lifecycle does not run
-  any =scripts.[pre|post]build= phases or result in any
-  =devDependencies= being added to the build plan - since these packages
-  will have been "built" before distribution. However,
-  =scripts.[pre|post]install= scripts ( generally =node-gyp=
-  compilation ) does run for the =file= lifecycle.
-
-  This option is effectively a shorthand for setting =lifecycle=
-  defaults, but may also used by some fetchers and scrapers.
-
-  See Also: lifecycle, fetchInfo
-
-  /Type:/ one of "file", "link", "dir", "git"
-
-  /Default:/ ="file"=
-
-  /Declared by:/
-
-  /floco/modules/pdef/interface.nix
-
 - =flocoPackages.pdefs.<name>.<name>.metaFiles.lockDir= :: Path to the
   directory containing =package-lock.json=. We require this path so that
   we can fetch source trees declared as relative paths in the lockfile.
@@ -753,6 +763,8 @@
   /Declared by:/
 
   /floco/modules/pdef/interface.nix
+
+** =metaFiles= ( Internal )
 
 - =flocoPackages.pdefs.<name>.<name>.metaFiles.pjsDir= :: Path to the
   directory containing =package.json=. We require this path so that we
@@ -838,6 +850,8 @@
 
   /floco/modules/pdef/interface.nix
 
+** =peerInfo=
+
 - =flocoPackages.pdefs.<name>.<name>.peerInfo= :: Set of propagated
   dependencies that consumers of this package/module must provide at
   runtime.
@@ -900,6 +914,8 @@
 
   /floco/modules/pdef/peerInfo/single.interface.nix
 
+** =sourceInfo=
+
 - =flocoPackages.pdefs.<name>.<name>.sourceInfo= :: Information about
   the source tree a package resides in. This record is analogous to that
   returned by =builtins.fetchTree= for flake inputs.
@@ -941,6 +957,8 @@
   /Declared by:/
 
   /floco/modules/pdef/interface.nix
+
+** =sysInfo=
 
 - =flocoPackages.pdefs.<name>.<name>.sysInfo= :: Indicates platform,
   arch, and Node.js version support.
@@ -1034,6 +1052,8 @@
   /Declared by:/
 
   /floco/modules/pdef/sysInfo/interface.nix
+
+** =treeInfo=
 
 - =flocoPackages.pdefs.<name>.<name>.treeInfo= :: =node_modules/= trees
   used for various lifecycle events. These declarations are analogous to
