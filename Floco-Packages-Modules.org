@@ -57,7 +57,6 @@ This function must NOT return a raw string.
 {
   function = fetchInfo: { outPath = builtins.path fetchInfo; };
 }
-
 #+END_SRC
 
 *** =lockFetchInfo=
@@ -114,103 +113,8 @@ See Also: deserializeFetchInfo, lockFetchInfo
 - option :: ~floco.fetchers~
 - description :: Fetcher abstractions associated with various forms of inputs and
 evaluation rules.
-- type :: attribute set of (submodule)
+- type :: attribute set of (`fetcher` submodule)
 - from :: [[https://github.com/aakropotkin/floco/blob/main/modules/fetchers/implementation.nix][<floco>/fetchers/implementation.nix]] [[https://github.com/aakropotkin/floco/blob/main/modules/fetchers/interface.nix][<floco>/fetchers/interface.nix]]
-
-*** =deserializeFetchInfo=
-- option :: ~floco.fetchers.<name>.deserializeFetchInfo~
-- description :: Function which transforms serialized =fetchInfo= ( an attrset or
-string ) into its attrset form as specified by the
-=fetchInfo= submodule.
-
-This routine should produce an exact replica of the original
-record before it was serialized by =serializeFetchInfo=.
-
-This routine accepts two arguemnts.
-The first is =_file= indicating an absolute path the the file
-being deserialized - this is useful for resolving relative paths.
-The second is the serialized form of =fetchInfo=.
-
-See Also: serializeFetchInfo, lockFetchInfo
-- type :: function that evaluates to a(n) function that evaluates to a(n) lazy attribute set of raw value
-- from :: [[https://github.com/aakropotkin/floco/blob/main/modules/fetcher/interface.nix][<floco>/fetcher/interface.nix]]
-
-*** =fetchInfo=
-- option :: ~floco.fetchers.<name>.fetchInfo~
-- description :: Submodule type representing arguments passed to fetch function in
-order to produce a =sourceInfo= record.
-
-This is used to typecheck when parsing lockfiles.
-- type :: optionType
-- from :: [[https://github.com/aakropotkin/floco/blob/main/modules/fetcher/interface.nix][<floco>/fetcher/interface.nix]]
-
-*** =function=
-- option :: ~floco.fetchers.<name>.function~
-- description :: Function which performs the fetch.
-This function will be passed a =fetchInfo= record and must return
-a =sourceInfo= record which at a minimum must contain the field
-=outPath= as a member.
-
-This function must NOT return a raw string.
-- type :: raw value
-- from :: [[https://github.com/aakropotkin/floco/blob/main/modules/fetcher/interface.nix][<floco>/fetcher/interface.nix]]
-- example ::
-#+BEGIN_SRC nix
-{
-  function = fetchInfo: { outPath = builtins.path fetchInfo; };
-}
-
-#+END_SRC
-
-*** =lockFetchInfo=
-- option :: ~floco.fetchers.<name>.lockFetchInfo~
-- description :: A function which fills missing arguments from an "impure"
-=fetchInfo= record to produce a "pure" =fetchInfo= record.
-
-This routine is used to create lockfiles during discovery phases.
-- type :: function that evaluates to a(n) lazy attribute set of raw value
-- from :: [[https://github.com/aakropotkin/floco/blob/main/modules/fetcher/interface.nix][<floco>/fetcher/interface.nix]]
-- example ::
-#+BEGIN_SRC nix
-{
-  lockFetchInfo = fetchInfo: let
-    outPath = builtins.path {
-      inherit (fetchInfo) name path filter recursive;
-    };
-    sourceInfo = builtins.fetchTree {
-      type = "path";
-      path = outPath;
-    };
-  in { sha256 = sourceInfo.narHash; } // fetchInfo;
-}
-
-#+END_SRC
-
-*** =pure=
-- option :: ~floco.fetchers.<name>.pure~
-- description :: Whether fetcher is restricted to pure evaluations.
-- type :: boolean
-- from :: [[https://github.com/aakropotkin/floco/blob/main/modules/fetcher/interface.nix][<floco>/fetcher/interface.nix]]
-
-*** =serializeFetchInfo=
-- option :: ~floco.fetchers.<name>.serializeFetchInfo~
-- description :: Function which transforms =fetchInfo= into a minimal value to be
-written to a lockile.
-
-The return value may be a string or attrset of values that are
-coercible to JSON and must not contain absolute filesystem paths.
-
-This function's output should produce an exact replica of
-=fetchInfo= when passed to =deserializeFetchInfo=.
-
-This routine accepts two arguemnts.
-The first is =_file= indicating an absolute path the the file
-being serialized to - this is useful for creating relative paths.
-The second is the deserialized form of =fetchInfo=.
-
-See Also: deserializeFetchInfo, lockFetchInfo
-- type :: function that evaluates to a(n) function that evaluates to a(n) (string or attribute set of (null or string or signed integer or boolean))
-- from :: [[https://github.com/aakropotkin/floco/blob/main/modules/fetcher/interface.nix][<floco>/fetcher/interface.nix]]
 
 *** =fetchTree_file=
 - option :: ~floco.fetchers.fetchTree_file~
