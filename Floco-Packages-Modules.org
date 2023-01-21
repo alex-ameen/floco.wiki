@@ -113,30 +113,30 @@ See Also: deserializeFetchInfo, lockFetchInfo
 - option :: ~floco.fetchers~
 - description :: Fetcher abstractions associated with various forms of inputs and
 evaluation rules.
-- type :: attribute set of (`fetcher` submodule)
+- type :: attribute set of ( =fetcher= submodule)
 - from :: [[https://github.com/aakropotkin/floco/blob/main/modules/fetchers/implementation.nix][<floco>/fetchers/implementation.nix]] [[https://github.com/aakropotkin/floco/blob/main/modules/fetchers/interface.nix][<floco>/fetchers/interface.nix]]
 
 *** =fetchTree_file=
 - option :: ~floco.fetchers.fetchTree_file~
-- description :: =builtins.fetchTree[file]= args
+- description :: =builtins.fetchTree[file]= fetcher
 - type :: submodule
 - from :: [[https://github.com/aakropotkin/floco/blob/main/modules/fetchers/fetcher/fetchTree/file/implementation.nix][<floco>/fetchers/fetcher/fetchTree/file/implementation.nix]] [[https://github.com/aakropotkin/floco/blob/main/modules/fetchers/fetcher/fetchTree/file/interface.nix][<floco>/fetchers/fetcher/fetchTree/file/interface.nix]]
 
 *** =fetchTree_git=
 - option :: ~floco.fetchers.fetchTree_git~
-- description :: =builtins.fetchTree[git]= args
+- description :: =builtins.fetchTree[git]= fetcher
 - type :: submodule
 - from :: [[https://github.com/aakropotkin/floco/blob/main/modules/fetchers/fetcher/fetchTree/git/implementation.nix][<floco>/fetchers/fetcher/fetchTree/git/implementation.nix]] [[https://github.com/aakropotkin/floco/blob/main/modules/fetchers/fetcher/fetchTree/git/interface.nix][<floco>/fetchers/fetcher/fetchTree/git/interface.nix]]
 
 *** =fetchTree_github=
 - option :: ~floco.fetchers.fetchTree_github~
-- description :: =builtins.fetchTree[github]= args
+- description :: =builtins.fetchTree[github]= fetcher
 - type :: submodule
 - from :: [[https://github.com/aakropotkin/floco/blob/main/modules/fetchers/fetcher/fetchTree/github/implementation.nix][<floco>/fetchers/fetcher/fetchTree/github/implementation.nix]] [[https://github.com/aakropotkin/floco/blob/main/modules/fetchers/fetcher/fetchTree/github/interface.nix][<floco>/fetchers/fetcher/fetchTree/github/interface.nix]]
 
 *** =fetchTree_tarball=
 - option :: ~floco.fetchers.fetchTree_tarball~
-- description :: =builtins.fetchTree[tarball]= args
+- description :: =builtins.fetchTree[tarball]= fetcher
 - type :: submodule
 - from :: [[https://github.com/aakropotkin/floco/blob/main/modules/fetchers/fetcher/fetchTree/tarball/implementation.nix][<floco>/fetchers/fetcher/fetchTree/tarball/implementation.nix]] [[https://github.com/aakropotkin/floco/blob/main/modules/fetchers/fetcher/fetchTree/tarball/interface.nix][<floco>/fetchers/fetcher/fetchTree/tarball/interface.nix]]
 
