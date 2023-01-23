@@ -2,7 +2,7 @@
 install-module.sh - manual page for install-module.sh 0.1.0
 
 * SYNOPSIS
-*install-module.sh* [/OPTIONS/] /FROM NM-DIR/
+*install-module.sh* [OPTIONS] /FROM NM-DIR/
 
 * DESCRIPTION
 Module rooted at =FROM= ( as =FROM/package.json= ), will be installed to
