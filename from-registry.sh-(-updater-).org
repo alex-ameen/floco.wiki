@@ -2,8 +2,8 @@
 from-registry.sh - manual page for from-registry.sh 0.1.1
 
 * SYNOPSIS
-*floco* /update registry IDENT/[/@DESCRIPTOR=latest/] [/-o PDEFS-FILE/]
-[/-- NPM-FLAGS/...]
+*floco-registry.sh* IDENT[@DESCRIPTOR=latest] [-o PDEFS-FILE]
+[-- NPM-FLAGS...]
 
 * DESCRIPTION
 Generate a package from the =npm= registry including its full dep-graph.
