@@ -2,7 +2,7 @@
 run-script.sh - manual page for run-script.sh 0.1.1
 
 * SYNOPSIS
-*run-script.sh* [OPTIONS] /SCRIPT-NAME /[SCRIPT-NAMES...]
+*run-script.sh* [OPTIONS] SCRIPT-NAME [SCRIPT-NAMES...]
 
 * DESCRIPTION
 Run one or more scripts from =package.json= in a wrapped runtime
