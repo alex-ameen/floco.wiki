@@ -1,6 +1,10 @@
 Welcome to the floco wiki!
-
+- Guides
+  + [[https://github.com/aakropotkin/floco/wiki/Getting-Started-Guide][Getting Stared]]
 - Modules Documentation
   + [[https://github.com/aakropotkin/floco/wiki/Floco-Packages-Modules][floco ( full )]]
 - Scripts Documentation
-  + [[https://github.com/aakropotkin/floco/wiki/install-module.sh-manpage][install-module.sh]]
+  + [[https://github.com/aakropotkin/floco/wiki/install-module.sh-(-setup-)][install-module.sh]]
+  + [[https://github.com/aakropotkin/floco/wiki/run-script.sh-(-setup-)][run-script.sh]]
+  + [[https://github.com/aakropotkin/floco/wiki/npm-plock.sh-(-updater-)][npm-plock.sh]]
+  + [[https://github.com/aakropotkin/floco/wiki/from-registry.sh-(-updater-)][from-registry.sh]]
