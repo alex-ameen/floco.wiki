@@ -2,7 +2,7 @@
 from-registry.sh - manual page for from-registry.sh 0.1.1
 
 * SYNOPSIS
-*floco-registry.sh* IDENT[@DESCRIPTOR=latest] [-o PDEFS-FILE]
+*from-registry.sh* IDENT[@DESCRIPTOR=latest] [-o PDEFS-FILE]
 [-- NPM-FLAGS...]
 
 * DESCRIPTION
