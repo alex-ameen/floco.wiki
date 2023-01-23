@@ -2,7 +2,7 @@
 npm-plock.sh - manual page for npm-plock.sh 0.1.1
 
 * SYNOPSIS
-*floco* /update npm-plock /[-l LOCK-DIR] [-o PDEFS-FILE] [--
+*floco* update npm-plock [-l LOCK-DIR] [-o PDEFS-FILE] [--
 NPM-FLAGS...]
 
 * DESCRIPTION
