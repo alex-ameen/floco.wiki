@@ -1,6 +1,7 @@
 Welcome to the floco wiki!
 - Guides
   + [[https://github.com/aakropotkin/floco/wiki/Getting-Started-Guide][Getting Stared]]
+  + [[https://github.com/aakropotkin/floco/wiki/Generating-Subtrees-with-nix-plugins][Generating Subtrees with nix-plguns]]
 - Modules Documentation
   + [[https://github.com/aakropotkin/floco/wiki/Floco-Packages-Modules][floco ( full )]]
 - Scripts Documentation
