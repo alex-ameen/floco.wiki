@@ -1,7 +1,7 @@
 #+TITLE: Generate Subtrees
 
 This guide provides an example of using the experimental features in the
-[[file:../../pkgs/nix-plugin/default.nix][nix-plugin]] to generate =treeInfo=
+[[https://github.com/aakropotkin/floco/blob/main/pkgs/nix-plugin/default.nix][nix-plugin]] to generate =treeInfo=
 records for transitive dependencies.
 
 Here we cover generating a single tree for a single dependency; but the example
@@ -12,7 +12,7 @@ actually read this guide rather than copy/paste its snippets.
 
 * Setup
 You'll find a directory ready to use with this example
-[[file:./gen-subs][here]], but the setup is simple enough for us to inline
+[[https://github.com/aakropotkin/floco/blob/main/doc/guides/gen-subs][here]], but the setup is simple enough for us to inline
 here the reader.
 
 #+BEGIN_SRC shell
