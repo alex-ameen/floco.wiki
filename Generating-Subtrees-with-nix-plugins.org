@@ -63,7 +63,10 @@ nix-repl> :lf github:aakropotkin/floco
 nix-repl> mod = lib.evalModules {
   modules = [
     nixosModules.default
-    { config.floco.settings.system = builtins.currentSystem; }
+    {
+      config.floco.settings.system  = builtins.currentSystem;
+      config.floco.settings.basedir = toString ./.;
+    }
     ./floco-cfg.nix
   ];
 }
@@ -84,7 +87,9 @@ nix-repl> base = ( lib.evalModules {
     nixosModules.plockToPdefs
     {
       config.floco = {
+        settings.basedir         = p.sourceInfo.outPath;
         buildPlan.deriveTreeInfo = false;
+        # Fields related to `plockToPdefs'
         inherit plock;
         lockDir = /. + (
           builtins.unsafeDiscardStringContext p.sourceInfo.outPath
@@ -92,7 +97,6 @@ nix-repl> base = ( lib.evalModules {
       };
     }
   ];
-  specialArgs.lockDir = p.sourceInfo.outPath;
 } ).config.floco
 
 # Lets find our `pdef' records for the root project so we can extract the
