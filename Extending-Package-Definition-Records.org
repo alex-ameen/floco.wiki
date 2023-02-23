@@ -83,7 +83,7 @@ in lib.generators.toPretty {} result
 #+END_SRC
 
 #+RESULTS:
-#+begin_example nix
+#+begin_src nix
 {
   foo = "bar";
   key = "lodash/4.17.21";
@@ -96,7 +96,7 @@ in lib.generators.toPretty {} result
     };
   };
 }
-#+end_example
+#+end_src
 
 * Modifying All =pdef= Records
 
@@ -176,7 +176,7 @@ in lib.generators.toPretty {} result
 #+END_SRC
 
 #+RESULTS:
-#+begin_example nix
+#+begin_src nix
 {
   prettier = {
     "2.8.3" = {
@@ -206,4 +206,4 @@ in lib.generators.toPretty {} result
     };
   };
 }
-#+end_example
+#+end_src
