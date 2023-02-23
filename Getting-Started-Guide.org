@@ -1,38 +1,32 @@
 #+TITLE: Getting Started
 
-Let's start out with a simple project with only
-registry dependencies and no =install= scripts in
-the dependency graph.
+Let's start out with a simple project with only registry dependencies and no
+=install= scripts in the dependency graph.
 
 Our project will be a simple Typescript CLI tool.
 This means we will have a build stage, a =global=
-installation target, and a =dist= target ( a tarball
-suitable for publishing ).
+installation target, and a =dist= target ( a tarball suitable for publishing ).
 
-I want to highlight the fact that our dependency graph
-only contains trivial packages that do not require
-installations - we will cover handling these dependencies
-in another guide.
+I want to highlight the fact that our dependency graph only contains trivial
+packages that do not require installations - we will cover handling these
+dependencies in another guide.
 For now we're keeping things simple.
 
-Please note that the boilerplate =default.nix=,
-=foverrides.nix=, and a related file =floco-cfg.nix= are
-provided in the
+Please note that the boilerplate =default.nix=, =foverrides.nix=, and a related
+file =floco-cfg.nix= are provided in the
 ~nix flake init -t github:aakropotkin/floco;~ template.
-The template is functionally the same as this examples'
-files except that portions of =default.nix= are moved to
-a general purpose file =floco-cfg.nix= ( our trivial
-example doesn't have any use for this separation ).
+The template is functionally the same as this examples' files except that
+portions of =default.nix= are moved to a general purpose file =floco-cfg.nix=
+( our trivial example doesn't have any use for this separation ).
 
 * Creating the Project
-In the spirit of completeness, this guide uses real sources
-so that we can automatically detect if it's out of date
-and so that you can copy these files to try them on
-your box.
+In the spirit of completeness, this guide uses real sources so that we can
+automatically detect if it's out of date and so that you can copy these files
+to try them on your box.
 
-This executable will be trivial, we'll just print a
-version string for =lodash=, but we'll gate the output
-behind a few typed expressions to prove that they work.
+This executable will be trivial, we'll just print a version string for
+=lodash=, but we'll gate the output behind a few typed expressions to prove
+that they work.
 
 #+BEGIN_SRC typescript
 // index.ts
@@ -124,14 +118,10 @@ After that we'll add a =default.nix= file to expose a few derivations to the
 
   fmod = lib.evalModules {
     modules = [
-      {
-        imports = ["${floco}/modules/top"];
-        config._module.args.pkgs =
-          floco.inputs.nixpkgs.legacyPackages.${system}.extend
-            floco.overlays.default;
-      }
+      floco.nixosModules.floco
+      { config.floco.settings = { inherit system; basedir = ./.; }; }
       # Loads our generated `pdefs.nix' as a "module config".
-      ( lib.addPdefs ./pdefs.nix )
+      ./pdefs.nix
     ];
   };
 
@@ -178,17 +168,9 @@ test-built> shrinking RPATHs of ELF executables and libraries in /nix/store/51di
 test-built> patching script interpreter paths in /nix/store/51dibgxp3na6q21p50slmfw02ql3cqn0-test-built-4.2.0
 test-built> /nix/store/51dibgxp3na6q21p50slmfw02ql3cqn0-test-built-4.2.0/bin.js: interpreter directive changed from "#! /usr/bin/env node" to "/nix/store/mwd1dxh5rcy0wi9vgv2brlxpr5gmngr7-nodejs-14.20.1/bin/node"
 test-built> checking for references to /build/ in /nix/store/51dibgxp3na6q21p50slmfw02ql3cqn0-test-built-4.2.0...
-[ 1, 2, 3, 4 ]
-4
-[ 1, 2, 3 ]
-4.17.21
 
 # If we run again you'll see we skip the build:
 $ nix run -f ./. -L global;
-[ 1, 2, 3, 4 ]
-4
-[ 1, 2, 3 ]
-4.17.21
 
 # Lets build our tarball:
 $ nix build -f ./. dist;
@@ -239,28 +221,34 @@ Pop open the =pdefs.nix= file and we'll drop =typescript=.
 
 #+BEGIN_SRC nix
 # `pdefs.nix'
-[
-  {
-    ident = "@floco/test";
-    version = "4.2.0";
-    # ...
-    treeInfo = {
-      "@types/lodash" = {
-        key = "@types/lodash/4.14.191";
-        dev = true;
+{
+  floco = {
+    pdefs = {
+      "@floco/test" = {
+        "4.2.0" = {
+          ident = "@floco/test";
+          version = "4.2.0";
+          # ...
+          treeInfo = {
+            "@types/lodash" = {
+              key = "@types/lodash/4.14.191";
+              dev = true;
+            };
+            "lodash" = {
+              key = "lodash/4.17.21";
+            };
+            # We're removing `typescript':
+            ## typescript = {
+            ##   key = "typescript/4.9.4";
+            ##   dev = true;
+            ## };
+          };
+        };
       };
-      "lodash" = {
-        key = "lodash/4.17.21";
-      };
-      # We're removing `typescript':
-      ## typescript = {
-      ##   key = "typescript/4.9.4";
-      ##   dev = true;
-      ## };
+      # ...
     };
-  }
-  # ...
-]
+  };
+}
 #+END_SRC
 
 Next we'll make a new file called =foverrides.nix= to get the global form
@@ -271,13 +259,9 @@ that later in a discussion about project organization.
 #+BEGIN_SRC nix
 # `foverrides.nix'
 { config, ... }: {
-  config.floco.packages."@floco/test"."4.2.0" = {
-    built.overrideAttrs = prev: {
-      buildInputs = prev.buildInputs ++ [
-        config.floco.packages."typescript"."4.9.4".global
-      ];
-    };
-  };
+  config.floco.packages."@floco/test"."4.2.0".built.extraBuildInputs = [
+    config.floco.packages."typescript"."4.9.4".global
+  ];
 }
 #+END_SRC
 
@@ -294,31 +278,27 @@ list members ).
 # default.nix
 # ---------------------------------------------------------------------------- #
 {
-  # ...
+# ...
   fmod = lib.evalModules {
     modules = [
-      {
-        imports = ["${floco}/modules/top"];
-        config._module.args.pkgs =
-          floco.inputs.nixpkgs.legacyPackages.${system}.extend
-            floco.overlays.default;
-      }
-      # Loads our generated `pdefs.nix' as a "module config".
-      ( lib.addPdefs ./pdefs.nix )
-
+      floco.nixosModules.floco
+      { config.floco.settings = { inherit system; basedir = ./.; }; }
+      ./pdefs.nix
       # Add an override file
       ./foverrides.nix
     ];
   };
-  # ...
 }
-
 # ---------------------------------------------------------------------------- #
 #+END_SRC
 
 Now if you rebuild you won't have to copy =typescript=, instead you will
 just add its executables to =PATH=.
 
-This same approach can be used for any type of config
-setting, in fact =lib.addPdefs= is simply a routine which
-converts =pdefs.nix= to a module config.
+This same approach can be used for any type of config setting.
+
+
+* Next Time
+In later guides we'll cover a few more common customizations like cleaning
+local source trees, activating symlinked ~node_modules/~ dirs, adding
+tests, custom build hooks, and more.
