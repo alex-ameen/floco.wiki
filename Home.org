@@ -1,6 +1,6 @@
 Welcome to the floco wiki!
 - Guides
-  + [[https://github.com/aakropotkin/floco/wiki/Getting-Started-Guide][Getting Stared]]
+  + [[https://github.com/aakropotkin/floco/wiki/Getting-Started-Guide][Getting Started]]
   + [[https://github.com/aakropotkin/floco/wiki/Native-Dependencies-and-Packages-with-Installs][Native Dependencies and Packages with Installs]]
   + [[https://github.com/aakropotkin/floco/wiki/Extending-Package-Definition-Records][Extending Package Definition Records]]
   + [[https://github.com/aakropotkin/floco/wiki/Generating-Subtrees-with-nix-plugins][Generating Subtrees with floco-nix]]
