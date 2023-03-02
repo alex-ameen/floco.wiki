@@ -4,8 +4,11 @@ Welcome to the floco wiki!
   + [[https://github.com/aakropotkin/floco/wiki/Native-Dependencies-and-Packages-with-Installs][Native Dependencies and Packages with Installs]]
   + [[https://github.com/aakropotkin/floco/wiki/Extending-Package-Definition-Records][Extending Package Definition Records]]
   + [[https://github.com/aakropotkin/floco/wiki/Generating-Subtrees-with-nix-plugins][Generating Subtrees with floco-nix]]
+  + [[https://github.com/aakropotkin/floco/wiki/Tree-Info-and-Strategies][Tree Info and Strategies]]
+  + [[https://github.com/aakropotkin/floco/wiki/Multiple Projects][Multiple Projects]]
 - Modules Documentation
   + [[https://github.com/aakropotkin/floco/wiki/Floco-Packages-Modules][floco ( full )]]
+  + [[https://github.com/aakropotkin/floco/wiki/Module-System][Module System Overview]]
 - Scripts Documentation
   + [[https://github.com/aakropotkin/floco/wiki/install-module.sh-(-setup-)][install-module.sh]]
   + [[https://github.com/aakropotkin/floco/wiki/run-script.sh-(-setup-)][run-script.sh]]
